@@ -40,7 +40,7 @@ cli_main() {
 			cli_deploy $@
 			;;
 		list | l)
-			set_mirror_list no
+			set_mirror_list list
 			;;
 		recover | r)
 			shift 1

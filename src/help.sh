@@ -18,6 +18,7 @@ Options:
 
 Commands: (use \`$program help [command]\` to get more information)
    help                       Display help message
+   list                       List available mirror configurations
    deploy                     Deploy the configuration file
    autodeploy                 Deploy suggested configuration file
    recover                    Recover the configuration file
@@ -26,6 +27,7 @@ Commands: (use \`$program help [command]\` to get more information)
 
 Commands alias:
    h                          help
+   l                          list
    d                          deploy
    ad                         autodeploy
    r                          recover
@@ -56,6 +58,14 @@ Examples:
    $program help deploy
 - Get help of a topic
    $program help debian
+
+"
+
+_help_list="
+List available mirror configurations.
+
+Usage: $program list
+       $program l (alias)
 
 "
 
@@ -110,6 +120,7 @@ Note: This command will only recover the configuration file that can be recovere
 
 "
 
+_help_l=${_help_list}
 _help_d=${_help_deploy}
 _help_ad=${_help_autodeploy}
 _help_r=${_help_recover}
