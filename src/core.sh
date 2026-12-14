@@ -59,8 +59,10 @@ load_config() {
 	true
 }
 
-# $1 disable output when is not zero string
+# Pass no to collect without displaying results, or list to display without prompting.
 set_mirror_list() {
+	ready_to_install=""
+	unsure_to_install=""
 	print_status "Checking the environment and mirrors to install..."
 	for software in $supported_softwares; do
 		# check if the software is ready to deploy
@@ -74,13 +76,14 @@ set_mirror_list() {
 		fi
 	done
 
-	# direct return to disable output
-	if [ -n "$1" ]; then return 0; fi
+	if [ "$1" = no ]; then return 0; fi
 
 	if [ -z "$ready_to_install" ] && [ -z "$unsure_to_install" ]; then
 		print_warning "No software is ready to install."
 		print_supported
-		confirm "Do you want to continue to use other function?" || exit 0
+		if [ "$1" != list ]; then
+			confirm "Do you want to continue to use other function?" || exit 0
+		fi
 	fi
 
 	if [ -n "$ready_to_install" ]; then
