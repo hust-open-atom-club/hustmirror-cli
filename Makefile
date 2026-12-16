@@ -1,4 +1,4 @@
-.PHONY: all clean dump test test-cli
+.PHONY: all clean dump test test-cli install
 .DEFAULT_GOAL := all
 
 SRC_DIR := src
@@ -14,6 +14,8 @@ OUT_MIRROR_FILES := $(patsubst $(MIRROR_DIR)/%,$(OUT_MIRROR_DIR)/%,$(MIRROR_FILE
 PREFIX := /usr/local
 DPREFIX := $(DESTDIR)$(PREFIX)
 INSTALL_DIR := $(DPREFIX)/bin/
+MAN_PAGE := docs/hustmirror-cli.1
+MAN1_DIR := $(DPREFIX)/share/man/man1/
 
 all: $(OUT_FILE)
 	@echo "Done, object script is $(OUT_FILE)."
@@ -24,9 +26,10 @@ test: test-cli
 test-cli: $(OUT_FILE)
 	@tests/cli.sh
 
-install: $(OUT_FILE)
-	@mkdir -p $(INSTALL_DIR)
-	@cp $(OUT_FILE) $(INSTALL_DIR)
+install: $(OUT_FILE) $(MAN_PAGE)
+	@mkdir -p "$(INSTALL_DIR)" "$(MAN1_DIR)"
+	@cp "$(OUT_FILE)" "$(INSTALL_DIR)"
+	@cp "$(MAN_PAGE)" "$(MAN1_DIR)"
 
 $(OUT_FILE): $(TEMPLATE_FILE) $(OUT_MIRROR_FILES) $(INCLUDE_FILES) $(OTHER_FILES)
 	@mkdir -p $(OUT_DIR)

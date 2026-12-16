@@ -1,0 +1,106 @@
+.TH HUSTMIRROR-CLI 1
+.SH NAME
+hustmirror-cli \- switch supported software repositories to the HUST mirror
+.SH SYNOPSIS
+.B hustmirror-cli
+.RB [ \-\-help " | " \-\-version " | " \-i ]
+.br
+.B hustmirror-cli
+.I command
+.RI [ arguments ...]
+.SH DESCRIPTION
+Generate, deploy, and restore mirror configurations for supported systems and
+software. Run
+.B hustmirror-cli list
+to see which targets are available on the current system.
+With no arguments, the tool displays help.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Show general help. With a command or topic name, show help for that subject.
+.TP
+.BR \-V ", " \-\-version
+Print the version and build time.
+.TP
+.B \-i
+Enter interactive mode.
+.SH COMMANDS
+.TP
+.BI "help [" subject ]
+Show general help or help for a command or topic. Alias:
+.BR h .
+.TP
+.B list
+List available mirror configurations. Alias:
+.BR l .
+.TP
+.BI "deploy " "target ..."
+Deploy configurations for the named targets. Alias:
+.BR d .
+.TP
+.BR autodeploy " [" \-y ]
+Detect suitable targets and deploy their configurations. Use
+.B \-y
+to answer yes to deployment prompts. Alias:
+.BR ad .
+.TP
+.BI "recover " "target ..."
+Restore saved configurations for the named targets. Alias:
+.BR r .
+.TP
+.B autorecover
+Restore deployed configurations for which recovery is available. Alias:
+.BR ar .
+.TP
+.B install
+Download or update the executable at
+.IR /usr/local/bin/hustmirror-cli .
+Uses
+.B sudo
+when run as a non-root user. Aliases:
+.BR i ", " update ", and " up .
+.SH ENVIRONMENT
+.TP
+.B HM_DOMAIN
+Override the configured mirror hostname. The built-in default is
+.BR mirrors.hust.edu.cn .
+.TP
+.B HM_HTTP
+Override the configured URL scheme, for example
+.B https
+or
+.BR http .
+The built-in default is
+.BR https .
+.TP
+.B XDG_CONFIG_HOME
+Base directory for the configuration and backups. Defaults to
+.IR $HOME/.config .
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/hustmirror/hustmirror.conf
+Saved mirror hostname and URL scheme.
+.TP
+.I $XDG_CONFIG_HOME/hustmirror/backup/
+Default backup directory for recovery.
+When
+.B XDG_CONFIG_HOME
+is unset or empty, both paths use
+.I $HOME/.config
+as their base.
+.SH EXAMPLES
+List available mirrors:
+.PP
+.EX
+hustmirror-cli list
+.EE
+.PP
+Read the instructions for automatic deployment before changing a configuration:
+.PP
+.EX
+hustmirror-cli help autodeploy
+.EE
+.SH SEE ALSO
+Project usage guide: https://github.com/hust-open-atom-club/hustmirror-cli/blob/master/docs/USAGE.md
+.PP
+HUST Mirror documentation: https://mirrors.hust.edu.cn/docs/
