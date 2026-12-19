@@ -25,6 +25,7 @@ test: test-cli
 
 test-cli: $(OUT_FILE)
 	@tests/cli.sh
+	@sh tests/cli-mirror-names.sh
 
 install: $(OUT_FILE) $(MAN_PAGE)
 	@mkdir -p "$(INSTALL_DIR)" "$(MAN1_DIR)"
